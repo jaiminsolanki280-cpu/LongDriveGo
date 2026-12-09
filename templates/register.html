@@ -1,0 +1,266 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | LongDriveGo</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080d18;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #111a2b;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid #263249;
+            box-shadow: 0 25px 80px rgba(0,0,0,.4);
+        }
+
+        .left {
+            padding: 55px 40px;
+            background: linear-gradient(145deg, #172943, #0b1424);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #ff8b36;
+        }
+
+        .left h1 {
+            font-size: 43px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .left p {
+            color: #a8b5c9;
+            line-height: 1.8;
+        }
+
+        .features {
+            margin-top: 35px;
+        }
+
+        .features div {
+            margin: 17px 0;
+            color: #d6deeb;
+            font-size: 14px;
+        }
+
+        .right {
+            padding: 45px 40px;
+        }
+
+        .right h2 {
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #d2dbea;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #34445e;
+            border-radius: 9px;
+            background: #0b1424;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #ff8b36;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 75px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #ff8b36;
+            color: #111827;
+            font-size: 15px;
+            font-weight: 800;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #ffab68;
+            transform: translateY(-2px);
+        }
+
+        .bottom {
+            text-align: center;
+            margin-top: 23px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .bottom a {
+            color: #ff9a4d;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .messages {
+            margin-bottom: 15px;
+        }
+
+        .messages p {
+            padding: 10px;
+            background: #38232a;
+            color: #ffaaaa;
+            border-radius: 7px;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .errorlist {
+            color: #ff8c8c;
+            font-size: 12px;
+            list-style: none;
+            margin-top: 5px;
+        }
+
+        @media(max-width: 750px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left {
+                padding: 30px;
+            }
+
+            .left h1 {
+                font-size: 30px;
+                margin-top: 35px;
+            }
+
+            .features {
+                display: none;
+            }
+
+            .right {
+                padding: 30px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <div class="logo">LongDrive<span>Go</span></div>
+
+        <div>
+            <h1>Your Journey.<br>Your Rules.</h1>
+            <p>
+                Discover the freedom of self-drive car rentals.
+                Create your account and explore the road without limits.
+            </p>
+
+            <div class="features">
+                <div>✓ Premium Car Collection</div>
+                <div>✓ Flexible Rental Options</div>
+                <div>✓ Easy Online Booking</div>
+            </div>
+        </div>
+
+        <p>© 2026 LongDriveGo. All rights reserved.</p>
+    </div>
+
+    <div class="right">
+        <h2>Create Account</h2>
+        <p class="subtitle">Join LongDriveGo and start your journey.</p>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                {{ form.non_field_errors }}
+            {% endif %}
+
+            <button type="submit" class="btn">Create My Account →</button>
+        </form>
+
+        <div class="bottom">
+            Already have an account?
+            <a href="{% url 'login' %}">Sign In</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
